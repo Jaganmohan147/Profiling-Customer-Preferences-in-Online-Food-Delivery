@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Profiling Customer Preferences in Online Food Delivery</title>
+<style>
+/* Basic Reset */
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+
+body {
+    background-image: url('https://www.shutterstock.com/image-photo/online-customer-satisfaction-survey-service-600nw-2480519563.jpg'); 
+    background-size: cover;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    min-height: 100vh;
+    color: #fff;
+}
+
+/* Header */
+header {
+    width: 100%;
+    padding: 20px;
+    background: rgba(0,0,0,0.7);
+    text-align: center;
+    font-size: 2em;
+    font-weight: bold;
+    text-shadow: 2px 2px 5px #000;
+    position: fixed;
+    top: 0;
+    z-index: 1000;
+}
+
+/* Footer */
+footer {
+    width: 100%;
+    padding: 15px;
+    background: rgba(0,0,0,0.7);
+    text-align: center;
+    font-weight: bold;
+    letter-spacing: 1px;
+    position: fixed;
+    bottom: 0;
+}
+
+/* Container */
+.container {
+    display: flex;
+    flex-direction: row;
+    height: calc(100vh - 140px);
+    margin-top: 80px;
+    padding-bottom: 50px;
+}
+
+/* Right Navigation */
+nav {
+    width: 250px;
+    background: rgba(0,0,0,0.7);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    border-radius: 10px 0 0 10px;
+    margin-left: auto;
+    transition: transform 0.3s ease;
+}
+
+nav a {
+    color: #fff;
+    text-decoration: none;
+    padding: 10px 15px;
+    margin: 5px 0;
+    width: 100%;
+    border-radius: 5px;
+    transition: 0.3s;
+    text-align: left;
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(5px);
+}
+
+nav a:hover {
+    background: rgba(255,255,255,0.3);
+    color: #ff0;
+    font-weight: bold;
+}
+
+/* Content Area */
+.content {
+    flex: 1;
+    padding: 20px;
+    background: rgba(0,0,0,0.5);
+    overflow-y: auto;
+    border-radius: 10px;
+    margin-right: 20px;
+}
+
+.content h2 {
+    margin-bottom: 15px;
+    text-shadow: 1px 1px 3px #000;
+}
+
+iframe {
+    width: 100%;
+    height: 400px;
+    border: 2px solid #fff;
+    border-radius: 10px;
+    margin-top: 20px;
+}
+
+/* Team Members */
+.team {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.team-member {
+    background: rgba(255,255,255,0.1);
+    padding: 15px;
+    border-radius: 10px;
+    flex: 1 1 200px;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.team-member:hover {
+    background: rgba(255,255,255,0.3);
+}
+
+/* Burger Menu */
+.burger {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+    margin-left: auto;
+}
+
+.burger div {
+    width: 25px;
+    height: 3px;
+    background-color: #fff;
+    margin: 4px;
+    transition: 0.4s;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column;
+        margin-top: 120px;
+    }
+
+    nav {
+        position: fixed;
+        top: 80px;
+        right: -250px;
+        width: 250px;
+        height: calc(100% - 80px);
+        z-index: 1001;
+        border-radius: 0;
+        margin-left: 0;
+    }
+
+    nav.show {
+        transform: translateX(-250px);
+    }
+
+    .burger {
+        display: flex;
+        position: fixed;
+        top: 25px;
+        right: 20px;
+        z-index: 1002;
+    }
+
+    .content {
+        margin-right: 0;
+        padding: 20px;
+    }
+}
+</style>
+</head>
+<body>
+
+<header>
+    Profiling Customer Preferences in Online Food Delivery
+<div class="burger" onclick="toggleNav()">
+        <div></div>
+        <div></div>
+        <div></div>
+    </div>
+</header>
+
+<div class="container">
+    <!-- Main Content -->
+    <div class="content" id="mainContent">
+        <h3>This project investigates customer behavior and preferences in online food delivery platforms. It analyzes ordering patterns, customer satisfaction factors, and service quality to suggest improvements for customer engagement and retention.</h3>
+    </div>
+
+    <!-- Right Navigation -->
+    <nav id="navPanel">
+        <a href="#" onclick="loadContent('abstract')">Abstract</a>
+        <a href="#" onclick="loadContent('introduction')">Introduction</a>
+        <a href="#" onclick="loadContent('existing')">Existing Research</a>
+        <a href="#" onclick="loadContent('proposed')">Proposed Study</a>
+        <a href="#" onclick="loadContent('technology')">Technology</a>
+        <a href="#" onclick="loadContent('analysis')">Analysis</a>
+        <a href="#" onclick="loadContent('team')">Team Members</a>
+    </nav>
+</div>
+
+<footer>Project Designed by BSc Students Under Guidance of Faculty -- K.JAGAN MOHAN 2025-2026</footer>
+
+<script>
+function loadContent(section){
+    const content = document.getElementById('mainContent');
+    switch(section){
+        case 'abstract':
+            content.innerHTML = `<h2>Abstract</h2>
+            <h3>This project focuses on analyzing customer preferences in online food delivery. It identifies factors like delivery time, food quality, discounts, and app usability that influence customer satisfaction and loyalty.</h3>`;
+            break;
+        case 'introduction':
+            content.innerHTML = `<h2>Introduction</h2>
+            <h3>Online food delivery services have grown rapidly with the rise of apps like Swiggy, Zomato, and Uber Eats. Understanding customer preferences is vital for businesses to provide better services and stay competitive.</h3>`;
+            break;
+        case 'existing':
+            content.innerHTML = `<h2>Existing Research</h2>
+            <h3><ul>
+<li>Timely delivery improves customer retention rates.</li>
+<li>Discounts and offers attract first-time buyers but loyalty comes from food quality.</li>
+<li>Customer reviews play a major role in shaping trust.</li>
+<li>Ease of app navigation and secure payment options influence user satisfaction.</li>
+</ul></h3>`;
+            break;
+        case 'proposed':
+            content.innerHTML = `<h2>Proposed Study</h2>
+            <h3><ul>
+<li>Collect survey data and customer feedback from food delivery platforms.</li>
+<li>Classify preferences by age, income, and lifestyle.</li>
+<li>Apply statistical models to analyze purchase behavior.</li>
+<li>Use machine learning to predict repeat purchases.</li>
+<li>Provide recommendations for service improvements.</li>
+</ul></h3>`;
+            break;
+        case 'technology':
+            content.innerHTML = `<h2>Technology Used</h2>
+            <h3><ul>
+<li>Python – Data Cleaning & Analysis</li>
+<li>Pandas & NumPy – Dataset Processing</li>
+<li>Matplotlib / Seaborn – Visualization</li>
+<li>Scikit-learn – Predictive Modeling</li>
+<li>Jupyter Notebook – Research Environment</li>
+</ul></h3>`;
+            break;
+        case 'analysis':
+            content.innerHTML = `<h2>Analysis</h2>
+            <iframe src="analysis.html"></iframe>`;
+            break;
+        case 'team':
+            content.innerHTML = `<h2>Team Members</h2>
+            <div class="team">
+                <table border="1" cellspacing="0" cellpadding="5">
+<tr>
+    <th>Hallticket Number</th>
+    <th>Student Names</th>
+  </tr>
+  <tr>
+    <td>Y233258042</td>
+    <td>VELUVELLA LOKESH (Team Leader)</td>
+  </tr>
+  <tr>
+    <td>Y233258001</td>
+    <td>ALLU TIRUMALA RAO</td>
+  </tr>
+  <tr>
+    <td>Y233258044</td>
+    <td>VUYyURU SRI PHANINDRA KUMAR</td>
+  </tr>
+  <tr>
+    <td>Y233258036</td>
+    <td>SEELAM SRAVANA KUMAR</td>
+  </tr>
+  <tr>
+    <td>Y233258010</td>
+    <td>GADI SRUTHI GRACE</td>
+  </tr>
+  <tr>
+    <td>Y233258019</td>
+    <td>MAGANTI SRAVANI</td>
+  </tr>
+  <tr>
+    <td>Y233258020</td>
+    <td>MIDDE SIRISHA</td>
+  </tr>  </table>
+            </div>`;
+            break;
+        default:
+            content.innerHTML = `<h2></h2>
+            <p>Select a section from the navigation panel.</p>`;
+    }
+
+    if(window.innerWidth <= 768){
+        document.getElementById('navPanel').classList.remove('show');
+    }
+}
+
+function toggleNav(){
+    const nav = document.getElementById('navPanel');
+    nav.classList.toggle('show');
+}
+</script>
+
+</body>
+</html>
